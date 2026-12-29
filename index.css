@@ -1207,7 +1207,7 @@ footer {
   }
 
   .analaser-post-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 25px;
     gap: 25px;
   }
@@ -1314,5 +1314,50 @@ footer {
 
   .cover-wrapper {
     height: 320px;
+  }
+  /* --- ANALASER MOBILE VIEW FIX --- */
+  .analaser-post-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
+    gap: 20px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .post-text-col,
+  .post-reader-col {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .post-title {
+    font-size: 1.45rem;
+    word-break: break-word;
+  }
+
+  .post-description {
+    font-size: 0.95rem;
+  }
+
+  .reader-carousel-container {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+
+  .reader-slide {
+    width: 100%;
+    min-width: 100% !important;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .reader-slide img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 60vh;
+    object-fit: contain;
+    display: block;
   }
 }
