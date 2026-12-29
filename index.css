@@ -163,7 +163,7 @@ nav {
 
 /* --- FEATURED & RELEASED EDITIONS CAROUSELS --- */
 .featured-article {
-  background-color: #e5e7eb;
+  background-color: var(--gray-light);
   border-radius: 25px;
   padding: 35px;
   display: grid;
@@ -326,10 +326,42 @@ nav {
   line-height: 1.4;
 }
 
-/* --- TWO-COLUMN CATEGORIES ROW (NEWS & LITERARY) --- */
+/* --- SPECIALS SECTION (LOGO BAR + GRAY CONTAINER) --- */
+.specials-section {
+  width: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.specials-logo-bar {
+  width: 100%;
+  background-color: var(--maroon);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.specials-logo-bar img,
+.specials-logo-img {
+  height: 115px !important;
+  max-height: 115px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain;
+  display: block;
+}
+
+.specials-gray-container {
+  background-color: var(--gray-light);
+  padding: 35px;
+}
+
+/* --- TWO-COLUMN CATEGORIES ROW (ANALASER & TELASERYE) --- */
 .categories-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 35px;
   width: 100%;
 }
@@ -405,6 +437,18 @@ nav {
 
 .dark-dots .dot.active {
   background-color: var(--maroon);
+}
+
+/* --- SOLO ROW: EDITORIAL & MEMES --- */
+.editorial-solo-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.solo-editorial-column {
+  width: 100%;
+  max-width: 900px;
 }
 
 /* --- FOOTER --- */
@@ -564,10 +608,10 @@ footer {
 .cover-wrapper {
   position: relative;
   width: 100%;
-  height: 380px; /* Fixed display height */
-  background: transparent; /* Removed gray box */
+  height: 380px;
+  background: transparent;
   border-radius: 0;
-  overflow: visible; /* Allows drop shadows to pop */
+  overflow: visible;
   box-shadow: none;
   display: flex;
   flex-direction: column;
@@ -591,19 +635,16 @@ footer {
   height: auto;
   object-fit: contain;
   display: block;
-  border-radius: 6px; /* Smooth rounded corners on the actual cover */
-  /* Realistic publication drop shadow */
+  border-radius: 6px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
 }
 
-/* Hover Lift Effect on the Cover */
 .publication-cover-link:hover .cover-img {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 18px 35px rgba(128, 0, 0, 0.25), 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
-/* Elegant Thin Maroon Base Accent Line */
 .base-pedestal {
   height: 4px;
   width: 80%;
@@ -931,6 +972,26 @@ footer {
 }
 
 #newsTrack .hero-card-top img {
+  object-position: center center;
+}
+
+#newsTrack .hero-card-top img[src*="asean1"] {
+  object-position: center 75%;
+}
+
+#newsTrack .hero-card-top img[src*="analaser marcos"] {
+  object-position: center 60%;
+}
+
+#newsTrack .hero-card-top img[src*="sotto1"] {
+  object-position: center 20%;
+}
+
+#newsTrack .hero-card-top img[src*="afghanistan1"] {
+  object-position: center 15%;
+}
+
+#newsTrack .hero-card-top img[src*="elnino1"] {
   object-position: center 20%;
 }
 
@@ -1200,6 +1261,24 @@ footer {
 
   .hero-video {
     height: 200px;
+  }
+
+  .specials-logo-bar {
+    padding: 12px 16px;
+  }
+
+  .specials-logo-img {
+    height: 85px !important;
+    max-height: 85px !important;
+  }
+
+  .specials-gray-container {
+    padding: 20px 16px;
+  }
+
+  .solo-editorial-column {
+    width: 100%;
+    max-width: 100%;
   }
 
   .dropdown-panel {

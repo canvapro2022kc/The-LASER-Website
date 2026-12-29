@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initCarousel('editionsTrack', 'prevEdBtn', 'nextEdBtn', 'editionsDots');
   initCarousel('newsTrack', 'prevNewsBtn', 'nextNewsBtn', 'newsDots');
   initCarousel('literaryTrack', 'prevLitBtn', 'nextLitBtn', 'literaryDots');
+  initCarousel('editorialTrack', 'prevEditorialBtn', 'nextEditorialBtn', 'editorialDots');
 
   // --- INITIALIZE ANALASER FEED READERS ---
   initCarousel('post1Track', 'prev1Btn', 'next1Btn', 'dots1');
@@ -113,82 +114,82 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   const heroVideo = document.querySelector('.hero-video video');
-if (heroVideo) {
-  heroVideo.disablePictureInPicture = true;
+  if (heroVideo) {
+    heroVideo.disablePictureInPicture = true;
 
-  heroVideo.addEventListener('enterpictureinpicture', async () => {
-    if (document.pictureInPictureElement) {
-      try {
-        await document.exitPictureInPicture();
-      } catch (_) {
-        // Ignore if the browser blocks programmatic exit
-      }
-    }
-  });
-}
-
-// ==========================================
-// 3. GLOBAL SEARCH ENGINE & FILTER
-// ==========================================
-const searchInput = document.getElementById('searchInput');
-
-// Only run live filtering on archive/grid pages where cards aren't locked inside carousels
-const GRID_CARD_SELECTOR = '.highlights-archive-grid .archive-card, .board-grid .archive-card, .publications-grid .publication-item';
-
-if (searchInput) {
-  // 1. Read URL query parameters on page load (e.g. index.html?search=query)
-  const urlParams = new URLSearchParams(window.location.search);
-  const searchQueryParam = urlParams.get('search');
-
-  if (searchQueryParam) {
-    searchInput.value = searchQueryParam;
-    filterContent(searchQueryParam.toLowerCase().trim());
-  }
-
-  // 2. Live filter ONLY on full archive grid pages (prevents breaking home/carousel layouts)
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase().trim();
-    const itemsToSearch = document.querySelectorAll(GRID_CARD_SELECTOR);
-
-    // Only apply live display toggling if we are on an archive grid page
-    if (itemsToSearch.length > 0) {
-      filterContent(query);
-    }
-  });
-
-  // 3. Pressing ENTER submits the search across the site
-  searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      const query = searchInput.value.trim();
-      const itemsToSearch = document.querySelectorAll(GRID_CARD_SELECTOR);
-
-      if (query !== '') {
-        // If on an archive page, filter directly; otherwise redirect to index/archive page with query
-        if (itemsToSearch.length > 0) {
-          filterContent(query.toLowerCase());
-        } else {
-          window.location.href = `editorial.html?search=${encodeURIComponent(query)}`;
+    heroVideo.addEventListener('enterpictureinpicture', async () => {
+      if (document.pictureInPictureElement) {
+        try {
+          await document.exitPictureInPicture();
+        } catch (_) {
+          // Ignore if the browser blocks programmatic exit
         }
       }
+    });
+  }
+
+  // ==========================================
+  // 3. GLOBAL SEARCH ENGINE & FILTER
+  // ==========================================
+  const searchInput = document.getElementById('searchInput');
+
+  // Only run live filtering on archive/grid pages where cards aren't locked inside carousels
+  const GRID_CARD_SELECTOR = '.highlights-archive-grid .archive-card, .board-grid .archive-card, .publications-grid .publication-item';
+
+  if (searchInput) {
+    // 1. Read URL query parameters on page load (e.g. index.html?search=query)
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQueryParam = urlParams.get('search');
+
+    if (searchQueryParam) {
+      searchInput.value = searchQueryParam;
+      filterContent(searchQueryParam.toLowerCase().trim());
     }
-  });
-}
 
-// Helper Function: Safe filter for grid items
-function filterContent(query) {
-  const items = document.querySelectorAll(GRID_CARD_SELECTOR);
+    // 2. Live filter ONLY on full archive grid pages (prevents breaking home/carousel layouts)
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const itemsToSearch = document.querySelectorAll(GRID_CARD_SELECTOR);
 
-  items.forEach(item => {
-    const textContent = item.textContent.toLowerCase();
-    const imgAlt = item.querySelector('img')?.getAttribute('alt')?.toLowerCase() || '';
+      // Only apply live display toggling if we are on an archive grid page
+      if (itemsToSearch.length > 0) {
+        filterContent(query);
+      }
+    });
 
-    if (query === '' || textContent.includes(query) || imgAlt.includes(query)) {
-      item.style.display = ''; // Show item
-    } else {
-      item.style.display = 'none'; // Hide non-matching item
-    }
-  });
-}
+    // 3. Pressing ENTER submits the search across the site
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        const itemsToSearch = document.querySelectorAll(GRID_CARD_SELECTOR);
+
+        if (query !== '') {
+          // If on an archive page, filter directly; otherwise redirect to index/archive page with query
+          if (itemsToSearch.length > 0) {
+            filterContent(query.toLowerCase());
+          } else {
+            window.location.href = `editorial.html?search=${encodeURIComponent(query)}`;
+          }
+        }
+      }
+    });
+  }
+
+  // Helper Function: Safe filter for grid items
+  function filterContent(query) {
+    const items = document.querySelectorAll(GRID_CARD_SELECTOR);
+
+    items.forEach(item => {
+      const textContent = item.textContent.toLowerCase();
+      const imgAlt = item.querySelector('img')?.getAttribute('alt')?.toLowerCase() || '';
+
+      if (query === '' || textContent.includes(query) || imgAlt.includes(query)) {
+        item.style.display = ''; // Show item
+      } else {
+        item.style.display = 'none'; // Hide non-matching item
+      }
+    });
+  }
 
 });
