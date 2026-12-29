@@ -83,6 +83,10 @@ document.addEventListener('DOMContentLoaded', function () {
   initCarousel('post1Track', 'prev1Btn', 'next1Btn', 'dots1');
   initCarousel('post2Track', 'prev2Btn', 'next2Btn', 'dots2');
   initCarousel('post3Track', 'prev3Btn', 'next3Btn', 'dots3');
+  initCarousel('post4Track', 'prev4Btn', 'next4Btn', 'dots4');
+  initCarousel('post5Track', 'prev5Btn', 'next5Btn', 'dots5');
+  initCarousel('post6Track', 'prev6Btn', 'next6Btn', 'dots6');
+  initCarousel('post7Track', 'prev7Btn', 'next7Btn', 'dots7');
 
 
   // ==========================================
@@ -106,6 +110,22 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+
+  const heroVideo = document.querySelector('.hero-video video');
+if (heroVideo) {
+  heroVideo.disablePictureInPicture = true;
+
+  heroVideo.addEventListener('enterpictureinpicture', async () => {
+    if (document.pictureInPictureElement) {
+      try {
+        await document.exitPictureInPicture();
+      } catch (_) {
+        // Ignore if the browser blocks programmatic exit
+      }
+    }
+  });
+}
 
 // ==========================================
 // 3. GLOBAL SEARCH ENGINE & FILTER
